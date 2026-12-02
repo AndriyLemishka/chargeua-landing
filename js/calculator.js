@@ -11,7 +11,7 @@
   const MIN_CAPACITY_KWH = 10;
   const MAX_CAPACITY_KWH = 250;
   const DEFAULT_CAPACITY_KWH = 65;
-  const MIN_PERCENT = 20;
+  const MIN_PERCENT = 0;
   const MAX_PERCENT = 100;
   const NIGHT_TARIFF_PRICE = 8.90;
   const RESERVE_FEE_UAH = 15.00;
@@ -476,7 +476,7 @@
       if (Number.isNaN(parsed) || parsed < MIN_PERCENT || parsed > MAX_PERCENT) {
         targetPercent = clamp(parsed || 80, MIN_PERCENT, MAX_PERCENT);
         this.value = String(targetPercent);
-        activeWarning = 'Рівень заряду примусово обмежено діапазоном 20–100%.';
+        activeWarning = 'Рівень заряду примусово обмежено діапазоном 0–100%.';
       } else {
         targetPercent = parsed;
       }
